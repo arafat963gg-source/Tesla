@@ -40,7 +40,6 @@ footer{color:#8495ad;font-size:12px;margin-top:60px}
 </header>
 <main>
   <div class="logo">TESLA <b>⚡</b></div>
-  <p class="tag">এক জায়গায় ওয়েব, ছবি ও ভয়েস সার্চ</p>
 
   <form class="searchbox" id="searchForm">
     <input id="query" type="search" placeholder="কী খুঁজতে চান?" autocomplete="off" required>
@@ -48,14 +47,11 @@ footer{color:#8495ad;font-size:12px;margin-top:60px}
   </form>
 
   <div class="tabs" aria-label="Search type">
-    <button class="tab active" data-mode="web">🌐 Web</button>
-    <button class="tab" data-mode="images">🖼️ Images</button>
     <button class="tab" data-mode="videos">▶️ Videos</button>
     <button class="tab" data-mode="news">📰 News</button>
   </div>
 
   <div class="tools">
-    <button class="tool" id="voiceBtn">🎤 Voice Search</button>
     <button class="tool" id="lensBtn">📷 Google Lens</button>
     <button class="tool" id="uploadBtn">🖼️ Choose Image</button>
     <input id="imageInput" type="file" accept="image/*" capture="environment" hidden>
@@ -86,22 +82,6 @@ document.getElementById("searchForm").addEventListener("submit", e => {
                  mode === "videos" ? "&tbm=vid" :
                  mode === "news" ? "&tbm=nws" : "";
   window.open("https://www.google.com/search?q=" + encodeURIComponent(q) + suffix, "_blank");
-});
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-document.getElementById("voiceBtn").addEventListener("click", () => {
-  if (!SpeechRecognition) {
-    alert("এই ব্রাউজারে Voice Search সমর্থিত নয়। Chrome-এ চেষ্টা করুন।");
-    return;
-  }
-  const recognition = new SpeechRecognition();
-  recognition.lang = "bn-BD";
-  recognition.interimResults = false;
-  recognition.onresult = e => {
-    query.value = e.results[0][0].transcript;
-    document.getElementById("searchForm").requestSubmit();
-  };
-  recognition.onerror = () => alert("ভয়েস শনাক্ত করা যায়নি। মাইক্রোফোন অনুমতি ও ইন্টারনেট পরীক্ষা করুন।");
-  recognition.start();
 });
 document.getElementById("lensBtn").addEventListener("click", () => {
   window.open("https://lens.google.com/", "_blank");
